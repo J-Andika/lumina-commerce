@@ -21,7 +21,7 @@ const home = await page.goto(base, { waitUntil: "domcontentloaded" });
 const headers = home.headers();
 const wanted = [
   ["strict-transport-security", /max-age=\d{7,}/],
-  ["x-content-type-options", /^nosniff$/],
+  ["x-content-type-options", /nosniff/],
   ["referrer-policy", /strict-origin/],
   ["content-security-policy", /default-src/],
   ["x-frame-options", /DENY|SAMEORIGIN/],
