@@ -9,7 +9,7 @@ import { useStore } from "@/components/store-provider";
 import { checkCvc, checkExpiry, formatCardNumber, luhnValid } from "@/lib/card";
 import { checkoutSchema, type CheckoutCourier } from "@/lib/checkout-schema";
 import { formatMoney } from "@/lib/money";
-import { priceCart } from "@/lib/pricing";
+import { SHIPPING_RATES_CENTS, priceCart } from "@/lib/pricing";
 import { evaluatePromo } from "@/lib/promo";
 import { toPricingLines } from "@/lib/cart";
 import { confirmSandboxPayment, placeOrder } from "@/server/actions/checkout";
@@ -210,7 +210,7 @@ export default function CheckoutPage() {
                             {courier === "standard" ? "Standard — 5 to 7 days" : "Express — 2 to 3 days"}
                           </span>
                           <span className="font-mono text-xs tabular-nums text-muted">
-                            {courier === "standard" ? "$8.00" : "$18.00"}
+                            {priced.shippingCents === 0 ? "Free" : formatMoney(SHIPPING_RATES_CENTS[courier])}
                           </span>
                         </label>
                       ))}
