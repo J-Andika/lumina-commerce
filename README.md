@@ -8,9 +8,35 @@ Storefront headless dengan bentuk produksi: frontend Next.js App Router yang ber
 commerce API buatan sendiri (Route Handlers + Prisma), checkout Stripe test mode yang benar-benar
 jalan, order tersimpan di database, dan admin yang bisa dipakai.
 
-> **Status:** tahap 10 dari 11 selesai — **live di https://95-111-212-87.sslip.io** (Caddy + TLS, backup harian, runbook).
-> Preview sandbox (ephemeral): <https://3000-001m7ma0xxphbkbh4k9qkh2a3x1.sbx.sandboxes-cloud.docker.com>
-> — bisa mati kalau sandbox di-stop. Link permanen menyusul di tahap 10.
+> **Status:** tahap 11 dari 11 selesai — **live di https://95-111-212-87.sslip.io** (Caddy + TLS, backup harian, runbook).
+
+## Studi kasus singkat
+
+[![Storefront](docs/screenshots/desktop/home.png)](https://95-111-212-87.sslip.io)
+
+Toko ini dibangun dalam 11 tahap, tiap tahap lewat issue → branch → PR → CI hijau → squash merge
+→ tag rilis. Tiga hal yang membuatnya bukan sekadar tampilan:
+
+| Bukti | Angka |
+| --- | --- |
+| Lighthouse (production build, desktop) | 99 / 99 / 100 performa |
+| Aksesibilitas | axe: 0 critical, 0 serious |
+| Test | 173 unit + 14 Playwright, semuanya jalan di CI |
+| Checkout produksi | order nyata tersimpan, receipt bisa dicetak |
+| Deploy | 89–93 detik bila skema tidak berubah |
+
+**Tiga masalah nyata yang ditemukan dan diperbaiki** (bukan hipotetis):
+
+1. **`SQLITE_READONLY` di produksi** — volume dibuat oleh migrator (root) sementara app berjalan
+   sebagai uid 1001, jadi order pertama gagal. Health check tetap hijau. Ditemukan oleh smoke test
+   yang benar-benar membeli produk, diperbaiki dengan chown volume + `mkdir /data` di image.
+2. **200–300 ms blocking time** — drawer cart dan dialog pencarian ikut di bundle setiap halaman.
+   Dipisah dengan `next/dynamic` dan baru dimount saat dibuka; home naik 93 → 99.
+3. **Stok habis di tengah checkout** — pembayaran menurunkan stok dalam satu transaksi yang
+   idempoten; kalau stok sudah hilang, order dibatalkan dengan alasan, bukan dibayar.
+
+Detail: [runbook produksi](docs/runbook.md) · [gate QA](docs/qa.md) ·
+[angka performa mentah](docs/perf/summary.md) · [media & demo](docs/media.md).
 
 ## Apa isi proyek ini
 

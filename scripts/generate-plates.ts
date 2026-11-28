@@ -25,6 +25,7 @@ type ShapeKey =
   | "keyboard"
   | "lamp"
   | "pen"
+  | "notebook"
   | "pouch"
   | "cable"
   | "adapter"
@@ -42,7 +43,7 @@ const plates: Plate[] = [
   { slug: "axis", name: "Axis", category: "Workspace", shape: "riser" },
   { slug: "quill", name: "Quill", category: "Workspace", shape: "keyboard" },
   { slug: "lumen", name: "Lumen", category: "Workspace", shape: "lamp" },
-  { slug: "ledger", name: "Ledger", category: "Workspace", shape: "pen" },
+  { slug: "ledger", name: "Ledger", category: "Workspace", shape: "notebook" },
   { slug: "carry-01", name: "Carry 01", category: "Accessories", shape: "pouch" },
   { slug: "tether", name: "Tether", category: "Accessories", shape: "cable" },
   { slug: "anchor", name: "Anchor", category: "Accessories", shape: "adapter" },
@@ -130,6 +131,15 @@ function shape(key: ShapeKey): string {
         <path d="M300 470 v-120"/>
         <path d="M180 350 h120 l-32 -86 h-56 z"/>
         <path d="M240 470 h120"/>
+      </g>`;
+    case "notebook":
+      return `<g ${common}>
+        <rect x="150" y="150" width="290" height="330" rx="14"/>
+        <line x1="196" y1="150" x2="196" y2="480"/>
+        <line x1="230" y1="220" x2="400" y2="220"/>
+        <line x1="230" y1="280" x2="400" y2="280"/>
+        <line x1="230" y1="340" x2="360" y2="340"/>
+        <path d="M470 300 l44 26 v96 l-22 26 l-22 -26 z"/>
       </g>`;
     case "pen":
       return `<g ${common}>
