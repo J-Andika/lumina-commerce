@@ -15,6 +15,8 @@ Three gates run on every pull request, plus one that is manual.
 - **Cart** — quantity, promo `DISKON10`, unknown code rejected, survives reload
 - **Discovery** — wishlist round-trip, `/` opens search, Enter opens the first result
 - **Admin** — 401 without credentials, dashboard renders with them
+- **Security** — hardening headers, CSP free of console violations, reflected and stored XSS escaping,
+  noindex receipts, admin 401 + throttle, unsigned webhook rejection (see `docs/security/owasp-review.md`)
 - **Accessibility** — axe (WCAG 2.1 A/AA) on `/`, `/shop`, PDP, `/wishlist`, checkout, admin, and the
   open cart drawer assert **zero critical or serious** violations; one keyboard-only test tabs to
   add-to-cart, opens the drawer with Enter, and reaches `/checkout` without a mouse
