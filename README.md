@@ -35,7 +35,7 @@ Toko ini dibangun dalam 11 tahap, tiap tahap lewat issue → branch → PR → C
 3. **Stok habis di tengah checkout** — pembayaran menurunkan stok dalam satu transaksi yang
    idempoten; kalau stok sudah hilang, order dibatalkan dengan alasan, bukan dibayar.
 
-Detail: [runbook produksi](docs/runbook.md) · [gate QA](docs/qa.md) ·
+Detail: [runbook produksi](docs/runbook.md) · [gate QA](docs/qa.md) · [review keamanan OWASP](docs/security/owasp-review.md) ·
 [angka performa mentah](docs/perf/summary.md) · [media & demo](docs/media.md).
 
 ## Apa isi proyek ini

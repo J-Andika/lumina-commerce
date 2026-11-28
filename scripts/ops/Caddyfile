@@ -2,7 +2,9 @@
 # in the name, so Let's Encrypt can issue a certificate without owning a domain.
 95-111-212-87.sslip.io {
     encode zstd gzip
-    reverse_proxy 127.0.0.1:3010
+    reverse_proxy 127.0.0.1:3010 {
+        header_up X-Real-IP {remote_host}
+    }
 
     header {
         Strict-Transport-Security "max-age=31536000; includeSubDomains"

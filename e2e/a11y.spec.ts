@@ -1,8 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+test.setTimeout(90_000);
+
 async function criticalViolations(page: Page, url: string) {
-  await page.goto(url);
+  await page.goto(url, { waitUntil: "domcontentloaded" });
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

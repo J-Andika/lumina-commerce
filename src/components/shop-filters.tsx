@@ -38,7 +38,7 @@ export function ShopFilters({ query, facets }: { query: ShopQuery; facets: Facet
     <div className="space-y-4 border-y border-hairline py-4">
       <div className="flex flex-wrap items-center gap-2">
         <Link href={buildShopHref(query, { category: undefined })} className={pillClass(!query.category)}>
-          All <span className="ml-1 opacity-60">{facets.total}</span>
+          All <span className="ml-1 tabular-nums">{facets.total}</span>
         </Link>
         {SHOP_CATEGORIES.map((category) => (
           <Link
@@ -47,7 +47,7 @@ export function ShopFilters({ query, facets }: { query: ShopQuery; facets: Facet
             className={pillClass(query.category === category)}
           >
             {CATEGORY_LABELS[category]}{" "}
-            <span className="ml-1 opacity-60">{categoryCount(category)}</span>
+            <span className="ml-1 tabular-nums">{categoryCount(category)}</span>
           </Link>
         ))}
       </div>
