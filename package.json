@@ -42,7 +42,7 @@
     "dotenv": "18.0.10",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.4.6",
-    "lighthouse": "13.6.0",
+    "lighthouse": "13.9.1",
     "prettier": "^3.4.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "7.10.1",
